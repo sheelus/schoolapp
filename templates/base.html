@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="{%static 'css/style.css'%}">
+</head>
+<body>
+<nav class="navbar navbar-light bg-light">
+  <div class="container-fluid">
+    <a class="navbar-brand fs-2 fs-italic" style="text-shadow:3px 3px blue">School App</a>
+    <form class="d-flex">
+         <a href="{% url 'home' %}" class="btn btn-outline-primary" type="submit">Home</a>&nbsp;
+        {% if user.is_authenticated %}
+         {% if user.is_superuser == True %}
+        <a href="{% url 'addschool' %}" class="btn btn-outline-primary" type="submit">Add School</a>&nbsp
+         {% endif %}
+
+      <a href="{% url 'viewschool' %}" class="btn btn-outline-primary" type="submit">View School</a>&nbsp;
+        <a href="{% url 'userlogout' %}" class="btn btn-outline-primary" type="submit">Logout</a>&nbsp
+        {% else %}
+        <a href="{% url 'register' %}" class="btn btn-outline-primary" type="submit">Register</a>&nbsp;
+        <a href="{% url 'login' %}" class="btn btn-outline-primary" type="submit">Login</a>&nbsp;
+        {% endif %}
+
+
+    </form>
+  </div>
+</nav>
+{% block content %}
+{% endblock %}
+</body>
+</html>

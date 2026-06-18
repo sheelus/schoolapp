@@ -1,0 +1,41 @@
+{%extends 'base.html'%}
+{%load crispy_forms_tags %}
+{% block content %}
+<div class="container border border-2 shadow mt-5 p-5 w-50 text-center">
+    <h3>School Details</h3>
+    <table class="table table-bordered text-light text-start">
+        <tr>
+            <th>School Name</th>
+        <td>{{school.school_name}}</td>
+        </tr>
+         <tr>
+            <th>Principal</th>
+        <td>{{school.principal}}</td>
+        </tr>
+         <tr>
+            <th>Location</th>
+        <td>{{school.location}}</td>
+        </tr>
+    </table>
+
+{% if user.is_authenticated %}
+     {% if user.is_superuser == False %}
+    {% if can_join == True %}
+    <a href="{% url 'studentjoin' school.id %}" class="btn btn-primary">Join Now</a>
+    {% endif %}
+
+    {% if is_student == True %}
+    <a href="{% url 'studentleave' %}" class="btn btn-danger">Leave Now</a>
+    {% endif %}
+
+    {% else %}
+    <h3>Student list</h3>
+        <ol>
+        {% for i in school.students.all %}
+        <li class="text-light">Name:<b>{{i.name}}</b>,Age:<b>{{i.age}}</b>,Place:<b>{{i.place}}</b></li>
+        {% endfor %}
+        </ol>
+    {% endif %}
+    {% endif %}
+</div>
+{% endblock %}
